@@ -1,0 +1,15 @@
+aiosqlite==0.22.1
+anyio==4.16.0
+asyncua==2.2.0
+cffi==2.1.1
+cryptography==51.0.1
+idna==3.22
+paho-mqtt==2.2.0
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pycparser==3.12
+python-dateutil==4.0.0
+pytz==2026.6
+sortedcontainers==2.4.0
+typing_extensions==4.16.0
+tzdata==2026.6
