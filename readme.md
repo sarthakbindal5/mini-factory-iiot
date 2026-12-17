@@ -14,16 +14,7 @@ Tested up to 500 machines (2,500 tags, about 950 msgs/sec) on one laptop. See
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    I[inject.py<br/>fault injection] -->|writes FaultMode| S
-    S[OPC UA server<br/>opcua_server.py + sim.py] -->|OPC UA subscription| G[Edge gateway<br/>gateway.py]
-    G -->|MQTT QoS 1| B[Mosquitto broker]
-    B -->|subscribes plant/#| N[Ingestor<br/>ingestor.py]
-    N -->|batch inserts| D[(TimescaleDB<br/>historian)]
-    D -->|SQL| F[Grafana<br/>dashboards + alerts]
-    F -->|webhook| X[Discord]
-```
+![Architecture: OPC UA server to edge gateway to MQTT to ingestor to TimescaleDB to Grafana and Discord](docs/architecture.svg)
 
 | Component | What it does |
 | --- | --- |
